@@ -272,7 +272,7 @@ static void drawField(int col, int row, CellState state) {
   InstrumentAYSample* smp = &state.project->instruments[cInstrument].chip.aySample;
   int y = rowToY(row);
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 3) {
     if (col == 0) {
@@ -433,7 +433,7 @@ static int onEdit(int col, int row, EditCellAction action) {
                 samplePreviewBitmap = gfxBitmapCreate(PREVIEW_WIDTH_CHARS, PREVIEW_HEIGHT_CHARS);
               }
               renderSamplePreview(samplePreviewBitmap, smp->sampleData, smp->sampleLoopStart, smp->sampleLength);
-              gfx.setFgColor(theme().textInfo);
+              gfx.setFgColor(gfx.theme.textInfo);
               gfx.drawBitmap(samplePreviewBitmap, PREVIEW_COL, PREVIEW_ROW);
             }
           }
@@ -491,7 +491,7 @@ static int onEdit(int col, int row, EditCellAction action) {
     if (col == 0 && (row == 5 || row == 6)) {
       updateSamplePreview();
       if (samplePreviewBitmap) {
-        gfx.setFgColor(theme().textInfo);
+        gfx.setFgColor(gfx.theme.textInfo);
         gfx.drawBitmap(samplePreviewBitmap, PREVIEW_COL, PREVIEW_ROW);
       }
     }
@@ -514,7 +514,7 @@ static int onInput(int isKeyDown, int keys, int tapCount) {
       isLoopPreview = 0;
       updateSamplePreview();
       if (samplePreviewBitmap) {
-        gfx.setFgColor(theme().textInfo);
+        gfx.setFgColor(gfx.theme.textInfo);
         gfx.drawBitmap(samplePreviewBitmap, PREVIEW_COL, PREVIEW_ROW);
       }
     }
@@ -531,7 +531,7 @@ static int onInput(int isKeyDown, int keys, int tapCount) {
         }
         renderSamplePreview(samplePreviewBitmap, smp->sampleData,
                           smp->sampleLoopStart, smp->sampleLength);
-        gfx.setFgColor(theme().textInfo);
+        gfx.setFgColor(gfx.theme.textInfo);
         gfx.drawBitmap(samplePreviewBitmap, PREVIEW_COL, PREVIEW_ROW);
         isLoopPreview = 1;
       }

@@ -68,8 +68,8 @@ static void init(void) {
   lastVolume = 15;
   lastFX[0] = 0;
   lastFX[1] = 0;
-  screen.cursorRow = 0;
-  screen.cursorCol = 0;
+  cursorRow = 0;
+  cursorCol = 0;
   screen.topRow = 0;
   screen.selectMode = 0;
   screen.selectStartRow = 0;
@@ -91,7 +91,7 @@ static int getColumnCount(int row) {
   return 11; // PitchFlag, Pitch, Volume, FX1, FX1 Value, FX2, FX2 Value, FX3, FX3 Value, FX4, FX4 Value
 }
 static void drawStatic(void) {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.printf(0, 0, "TABLE %02X", tableIdx);
 }
 
@@ -213,7 +213,7 @@ static void draw(void) {
     }
   }
   if (pTable != NULL) {
-    gfx.setFgColor(theme().playMarkers);
+    gfx.setFgColor(gfx.theme.playMarkers);
     int row = pTable->rows[0];
     if (row >= 0 && row < 16) {
       gfx.print(2, 3 + row, ">");
@@ -301,7 +301,7 @@ static int onEdit(int col, int row, EditCellAction action) {
         // FX type column: show FX selection
         int fxIdx = (startCol - 3) / 2;
         uint8_t instrumentIdx = getTableInstrumentIdx();
-        fxEditFullDraw(tableRows[screen.cursorRow].fx[fxIdx][0], instrumentIdx);
+        fxEditFullDraw(tableRows[cursorRow].fx[fxIdx][0], instrumentIdx);
         isFxEdit = 1;
         return 0;
       } else {
@@ -322,7 +322,7 @@ static int onEdit(int col, int row, EditCellAction action) {
       // Move cursor below pasted data, or to last row if paste extends to end
       int newRow = row + rowsPasted;
       if (newRow > 15) newRow = 15;
-      screen.cursorRow = newRow;
+      cursorRow = newRow;
     }
     fullRedraw();
     return 1;
@@ -378,18 +378,18 @@ static int inputScreenNavigation(int keys, int tapCount) {
 
 static int onInput(int isKeyDown, int keys, int tapCount) {
   if (isFxEdit) {
-    int fxIdx = (screen.cursorCol - 3) / 2;
-    int result = fxEditInput(keys, tapCount, tableRows[screen.cursorRow].fx[fxIdx], lastFX);
+    int fxIdx = (cursorCol - 3) / 2;
+    int result = fxEditInput(keys, tapCount, tableRows[cursorRow].fx[fxIdx], lastFX);
     if (result) {
       isFxEdit = 0;
 
       // If in selection mode and on FX type column, fill selection with selected FX
-      if (screen.selectMode == 1 && (screen.cursorCol == 3 || screen.cursorCol == 5 || screen.cursorCol == 7 || screen.cursorCol == 9)) {
+      if (screen.selectMode == 1 && (cursorCol == 3 || cursorCol == 5 || cursorCol == 7 || cursorCol == 9)) {
         int startCol, startRow, endCol, endRow;
         getSelectionRange(&screen, &startCol, &startRow, &endCol, &endRow);
 
         if (isSingleColumnSelection(&screen)) {
-          uint8_t selectedFX = tableRows[screen.cursorRow].fx[fxIdx][0];
+          uint8_t selectedFX = tableRows[cursorRow].fx[fxIdx][0];
           for (int r = startRow; r <= endRow; r++) {
             tableRows[r].fx[fxIdx][0] = selectedFX;
           }

@@ -65,13 +65,13 @@ void ScreenSong::draw() {
     if (audio.engine.player.tracks[c].songRow != EMPTY_VALUE_16) {
       int row = audio.engine.player.tracks[c].songRow - topRow;
       if (row >= 0 && row < 16) {
-        gfx.setFgColor(theme().playMarkers);
+        gfx.setFgColor(gfx.theme.playMarkers);
         gfx.print(2 + c * 3, 3 + row, ">");
       }
     }
 
     // Draw mute/solo indicator above track number
-    gfx.setFgColor(theme().textTitles);
+    gfx.setFgColor(gfx.theme.textTitles);
     if (audio.trackStates[c] == TrackState::muted) {
       gfx.print(3 + c * 3, 1, "M");
     } else if (audio.trackStates[c] == TrackState::solo) {
@@ -85,7 +85,7 @@ void ScreenSong::draw() {
 }
 
 void ScreenSong::drawStatic(void) {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, "SONG");
 }
 
@@ -94,14 +94,14 @@ void ScreenSong::drawCursor(int col, int row) {
 }
 
 void ScreenSong::drawRowHeader(int row, CellState state) {
-  gfx.setFgColor((state == CellState::focus) ? theme().textDefault : theme().textInfo);
+  gfx.setFgColor((state == CellState::focus) ? gfx.theme.textDefault : gfx.theme.textInfo);
   gfx.print(0, 3 + row - topRow, chipnomad::byteToHex(row));
 }
 
 void ScreenSong::drawColHeader(int col, CellState state) {
   static char digit[2] = "0";
 
-  gfx.setFgColor((state == CellState::focus) ? theme().textDefault : theme().textInfo);
+  gfx.setFgColor((state == CellState::focus) ? gfx.theme.textDefault : gfx.theme.textInfo);
   digit[0] = col + 49;
   gfx.print(3 + col * 3, 2, digit);
 }
@@ -113,7 +113,7 @@ void ScreenSong::drawCell(int col, int row, CellState cellState) {
   int isHighlighted = state.project->songHighlight[row][col];
 
   if (isHighlighted) {
-    gfx.setFgColor(theme().textTitles);
+    gfx.setFgColor(gfx.theme.textTitles);
   } else {
     setCellColor(cellState, chain == EMPTY_VALUE_16, chain != EMPTY_VALUE_16 && state.project->chainHasNotes(chain));
   }

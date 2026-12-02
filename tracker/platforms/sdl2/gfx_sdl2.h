@@ -5,7 +5,7 @@
 
 class GfxSDL2 : public Gfx {
   public:
-    GfxSDL2(FontManager& fontManager) : Gfx(fontManager) {}
+    GfxSDL2() {}
     ~GfxSDL2() override = default;
 
     int setup(int* screenWidth, int* screenHeight) override;
@@ -26,7 +26,7 @@ class GfxSDL2 : public Gfx {
     void drawBitmap(Bitmap* bitmap, int x, int y) override;
     int getCharWidth() override;
     int getCharHeight() override;
-    void reloadFont() override;
+    void prepareFont() override;
     void drawHUD() override;
     void setButtonPressed(int buttonIndex, int pressed) override;
 };

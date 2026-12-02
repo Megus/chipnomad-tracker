@@ -16,9 +16,8 @@
 #include "screen_enter_string.h"
 #include "screen_file_browser.h"
 
-TrackerUI::TrackerUI(Gfx& gfx, FontManager& fontManager, AudioManager& audio, FileSystem& file, InputUtils& input, EventDispatcher& events, TrackerState& state):
+TrackerUI::TrackerUI(Gfx& gfx, AudioManager& audio, FileSystem& file, InputUtils& input, EventDispatcher& events, TrackerState& state):
   gfx(gfx),
-  fontManager(fontManager),
   audio(audio),
   file(file),
   input(input),

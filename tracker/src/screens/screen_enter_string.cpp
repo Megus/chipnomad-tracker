@@ -22,24 +22,24 @@ int ScreenEnterString::getColumnCount(int row) {
 }
 
 void ScreenEnterString::drawStatic() {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, title);
 
   // TODO: Draw detail string too
-  //gfx.setFgColor(theme().textDefault);
+  //gfx.setFgColor(gfx.theme.textDefault);
   //gfx.print(0, 1, detail);
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   gfx.print(0, 3, prompt);
 }
 
 void ScreenEnterString::drawCell(int col, int row, CellState state) {
   if (row == 0) {
-    gfx.setFgColor(theme().textValue);
+    gfx.setFgColor(gfx.theme.textValue);
     gfx.clearRect(0, 4, 35, 1);
     gfx.print(0, 4, string);
   } else if (row == 1) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     if (col == 0) {
       gfx.print(0, 6, "OK");  // Buttons moved down one line
     } else {

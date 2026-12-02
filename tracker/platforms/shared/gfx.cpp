@@ -3,8 +3,17 @@
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
-#include "font_manager.h"
+#include "gfx.h"
 #include "misc.h"
+
+// Default font
+extern "C" {
+  extern const uint8_t font12x16[];
+  extern const uint8_t font16x24[];
+  extern const uint8_t font24x36[];
+  extern const uint8_t font32x48[];
+  extern const uint8_t font48x54[];
+}
 
 static constexpr int kTextCols = 40;
 static constexpr int kTextRows = 20;
@@ -21,25 +30,26 @@ static const Font defaultFont = {
   .resolutionCount = 5
 };
 
-const Font* FontManager::getDefault() {
-  return &defaultFont;
+Gfx::Gfx() {
+  font = &defaultFont;
 }
 
-void FontManager::setCurrent(const Font* f) {
-  currentFont = f ? f : &defaultFont;
+Gfx::~Gfx() {
+  freeFont(font);
 }
 
-const Font* FontManager::getCurrent() {
-  return currentFont ? currentFont : &defaultFont;
+void Gfx::setFont(const Font* f) {
+  freeFont(font);
+  font = f ? f : &defaultFont;
+  prepareFont();
 }
 
-const FontResolution* FontManager::selectResolution(const Font* f, int screenWidth, int screenHeight) {
-  if (!f || f->resolutionCount == 0) return NULL;
+const FontResolution* Gfx::selectFontResolution(int screenWidth, int screenHeight) {
+  const FontResolution* best = nullptr;
 
   // Try to find largest font that fits
-  const FontResolution* best = NULL;
-  for (int i = f->resolutionCount - 1; i >= 0; i--) {
-    const FontResolution* res = &f->resolutions[i];
+  for (int i = font->resolutionCount - 1; i >= 0; i--) {
+    const FontResolution* res = &font->resolutions[i];
     if (screenWidth >= kTextCols * res->charWidth && screenHeight >= kTextRows * res->charHeight) {
       best = res;
       break;
@@ -48,13 +58,13 @@ const FontResolution* FontManager::selectResolution(const Font* f, int screenWid
 
   // If no font fits, use smallest
   if (!best) {
-    best = &f->resolutions[0];
+    best = &font->resolutions[0];
   }
 
   return best;
 }
 
-Font* FontManager::load(const char* path) {
+Font* Gfx::loadFont(const char* path) {
   char lineBuffer[1024];
 
   FILE* fp = fopen(path, "r");
@@ -143,11 +153,11 @@ Font* FontManager::load(const char* path) {
   return f;
 }
 
-void FontManager::freeFont(Font* f) {
+void Gfx::freeFont(const Font* f) {
   if (!f || f == &defaultFont) return;
 
   for (int i = 0; i < f->resolutionCount; i++) {
     free((void*)f->resolutions[i].data);
   }
-  free(f);
+  free((void*)f);
 }

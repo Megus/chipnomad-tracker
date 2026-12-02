@@ -30,8 +30,12 @@ ScreenData ScreenData::fileBrowserOutput(bool isFolder, const char* filePath, co
   return {.isFolder = isFolder, .filePath = filePath, .folderPath = folderPath};
 }
 
-ScreenData ScreenData::editFX(int fxIdx, int instrumentIdx) {
-  return {.intValue = fxIdx, .instrumentIdx = instrumentIdx};
+ScreenData ScreenData::selectFX(chipnomad::FX fx, int instrumentIdx) {
+  return {.intValue = fx, .instrumentIdx = instrumentIdx};
+}
+
+ScreenData ScreenData::selectFXOutput(chipnomad::FX fx) {
+  return {.intValue = fx};
 }
 
 // Event

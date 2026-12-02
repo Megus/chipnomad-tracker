@@ -6,9 +6,8 @@
 
 constexpr int kAutosaveInterval = 60 * 60; // 1 minute at 60 FPS
 
-TrackerApp::TrackerApp(Gfx& gfx, FontManager& fontManager, AudioDevice& audio, FileSystem& file, Assets& assets, InputUtils& inputUtils):
+TrackerApp::TrackerApp(Gfx& gfx, AudioDevice& audio, FileSystem& file, Assets& assets, InputUtils& inputUtils):
   gfx(gfx),
-  fontManager(fontManager),
   audioDevice(audio),
   file(file),
   assets(assets),
@@ -25,18 +24,17 @@ bool TrackerApp::setup() {
   inputUtils.initDefaultKeyMapping(&state.settings.keyMapping);
   state.settings.loadSettings(file.getSettingsPath());
 
-  // Load custom font before gfx.setup so it uses the correct font
+  if (!gfx.setup(&state.settings.screenWidth, &state.settings.screenHeight)) return false;
+  gfx.theme = state.settings.colorTheme;
+
   if (state.settings.fontPath[0] != '\0') {
-    Font* font = fontManager.load(state.settings.fontPath);
+    Font* font = gfx.loadFont(state.settings.fontPath);
     if (font) {
-      fontManager.setCurrent(font);
+      gfx.setFont(font);
     } else {
       state.settings.fontPath[0] = '\0';
-      fontManager.setCurrent(nullptr);
     }
   }
-
-  if (!gfx.setup(&state.settings.screenWidth, &state.settings.screenHeight)) return false;
 
   // LOGD("--- ChipNomad started ---");
 
@@ -48,7 +46,7 @@ bool TrackerApp::setup() {
   keyRepeatCount = 0;
 
   // Clear screen
-  gfx.setBgColor(state.settings.colorTheme.background);
+  gfx.setBgColor(gfx.theme.background);
   gfx.clear();
 
   // Try to load an auto-saved project
@@ -72,7 +70,7 @@ bool TrackerApp::setup() {
 
   audio->resume();
 
-  ui = new TrackerUI(gfx, fontManager, *audio, file, inputUtils, *this, state);
+  ui = new TrackerUI(gfx, *audio, file, inputUtils, *this, state);
 
   return true;
 }

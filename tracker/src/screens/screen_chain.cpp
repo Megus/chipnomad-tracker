@@ -59,14 +59,14 @@ void ScreenChain::draw() {
   if (audio.engine.player.tracks[state.songTrack].songRow == state.songRow) {
     int chainRow = audio.engine.player.tracks[state.songTrack].chainRow;
     if (chainRow >= 0 && chainRow < 16) {
-      gfx.setFgColor(theme().playMarkers);
+      gfx.setFgColor(gfx.theme.playMarkers);
       gfx.print(2, 3 + chainRow, ">");
     }
   }
 }
 
 void ScreenChain::drawStatic() {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.printf(0, 0, "CHAIN %02X%c", chain, isChainUsedElsewhere(*state.project, chain, state.songTrack, state.songRow) ? '*' : ' ');
 }
 
@@ -79,12 +79,12 @@ void ScreenChain::drawCursor(int col, int row) {
 }
 
 void ScreenChain::drawRowHeader(int row, CellState state) {
-  gfx.setFgColor((state == CellState::focus) ? theme().textDefault : theme().textInfo);
+  gfx.setFgColor((state == CellState::focus) ? gfx.theme.textDefault : gfx.theme.textInfo);
   gfx.printf(1, 3 + row, "%X", row);
 }
 
 void ScreenChain::drawColHeader(int col, CellState state) {
-  gfx.setFgColor((state == CellState::focus) ? theme().textDefault : theme().textInfo);
+  gfx.setFgColor((state == CellState::focus) ? gfx.theme.textDefault : gfx.theme.textInfo);
 
   if (col == 0) {
     gfx.print(3, 2, "P"); // Phrase
@@ -237,12 +237,19 @@ bool ScreenChain::onNavigationInput(const Event& e) {
     return true;
   } else if (e.keys == (keyDown | keyOpt)) {
     // Next song row
-    if (state.songRow == PROJECT_MAX_LENGTH - 1) return 1;
+    if (state.songRow == PROJECT_MAX_LENGTH - 1) return true;
     if (state.project->song[state.songRow + 1][state.songTrack] != EMPTY_VALUE_16) {
       state.songRow += 1;
       setup(ScreenData());
       events.dispatch(Event::redrawScreen());
     }
+    return true;
   }
   return false;
+}
+
+bool ScreenChain::onEvent(const Event& e) {
+  bool handled = commonEventHandler(e);
+  state.chainRow = cursorRow; // Sync song position with the cursor
+  return handled;
 }

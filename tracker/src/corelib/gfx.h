@@ -2,7 +2,34 @@
 #define __GFX_H__
 
 #include <stdint.h>
-#include <stdarg.h>
+
+// Font resolution entry
+struct FontResolution {
+  int charWidth; // Character width in pixels
+  int charHeight; // Character height in pixels
+  const uint8_t* data; // Font bitmap data (95 chars, ASCII 32-126)
+};
+
+// Font with multiple resolutions
+struct Font {
+  char name[16];
+  FontResolution resolutions[5];  // Up to 5 resolutions. Need to be ordered from the smallest to the largest.
+  int resolutionCount;
+};
+
+// ChipNomad color theme. RGB colors
+struct ColorTheme {
+  int background;
+  int textEmpty;
+  int textInfo;
+  int textDefault;
+  int textValue;
+  int textTitles;
+  int playMarkers;
+  int cursor;
+  int selection;
+  int warning;
+};
 
 // Bitmap structure for grayscale images
 struct Bitmap {
@@ -21,13 +48,11 @@ struct Rect {
   int h;
 };
 
-class FontManager;
-
 // Graphics functions
 class Gfx {
   public:
-    Gfx(FontManager& fontManager) : fontManager(fontManager) {}
-    virtual ~Gfx() = default;
+    Gfx();
+    virtual ~Gfx();
 
     virtual int setup(int* screenWidth, int* screenHeight) = 0;
     virtual void teardown() = 0;
@@ -57,16 +82,24 @@ class Gfx {
     virtual void drawBitmap(Bitmap* bitmap, int x, int y) = 0;
 
     // Font
+    Font* loadFont(const char* path); // Load a font from a .cnfont file. Returns NULL on error.
+    void setFont(const Font* font); // Set the current font (NULL resets to default)
+
     virtual int getCharWidth() = 0;
     virtual int getCharHeight() = 0;
-    virtual void reloadFont() = 0;
 
     // HUD / virtual gamepad
     virtual void drawHUD() = 0;
     virtual void setButtonPressed(int buttonIndex, int pressed) = 0;
 
+    ColorTheme theme;
+
   protected:
-    FontManager& fontManager;
+    const Font* font = nullptr;
+    const FontResolution* selectFontResolution(int screenWidth, int screenHeight);
+    void freeFont(const Font* font); // Free a loaded font (no-op for NULL or the default font).
+
+    virtual void prepareFont() = 0;
 };
 
 #endif // __GFX_H__

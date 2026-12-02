@@ -83,8 +83,6 @@ class Screen : public EventHandler {
     int optPressed = 0; // Used for input handling. TODO: Can it be removed/simplified?
     int shallowClonePressed = 0; // Used for input handling. TODO: Can it be removed/simplified?
 
-    inline ColorTheme& theme() { return state.settings.colorTheme; }; // Convenience function to get color theme from TrackerState
-
     Rect getSelectionRange(); // Get selection range between cursor and selection start cell
     void drawSelectionBorder(const Rect& range, bool draw); // Draw selection border
 

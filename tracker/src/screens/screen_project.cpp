@@ -44,10 +44,10 @@ int ScreenProject::getColumnCount(int row) {
 }
 
 void ScreenProject::drawStatic() {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, "PROJECT");
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   gfx.printf(8, 0, "%s v%s (%s)", appTitle, appVersion, appBuild);
 
   gfx.print(0, 3, "File");
@@ -101,7 +101,7 @@ void ScreenProject::drawCursor(int col, int row) {
 }
 
 void ScreenProject::drawCell(int col, int row, CellState cellState) {
-  gfx.setFgColor(cellState == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(cellState == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 0) {
     if (col == 0) {

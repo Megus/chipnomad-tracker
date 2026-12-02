@@ -29,7 +29,7 @@ class ScreenPhrase : public Screen, EditCellInterface {
     bool onEdit(int col, int row, EditCellAction action) override;
     bool editCell(int col, int row, EditCellAction action) override;
     bool onNavigationInput(const Event& e) override;
-    bool onEvent(const Event& e);
+    bool onEvent(const Event& e) override;
 
   protected:
     static constexpr int columnX[] = {3, 7, 10, 13, 16, 19, 22, 25, 28, 31};

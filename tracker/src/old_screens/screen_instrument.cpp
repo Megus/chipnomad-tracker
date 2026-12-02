@@ -267,9 +267,9 @@ void instrumentCommonDrawCursor(int col, int row) {
 }
 
 void instrumentCommonDrawField(int col, int row, CellState state) {
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 0 && col == 0) {
     // Instrument type

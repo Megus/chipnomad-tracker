@@ -108,11 +108,11 @@ struct FXName {
 };
 
 struct FXGroup {
-  const char* name;              // Group name (e.g., "Sequencer FX")
-  FXName* fxList;                // Array of FX in this group
-  int count;                     // Number of FX in this group
-  int columns;                   // Number of columns for grid layout (default 8)
-  InstrumentType instType;  // InstrumentType::none for non-instrument groups
+  const char* name; // Group name (e.g., "Sequencer FX")
+  FXName* fxList; // Array of FX in this group
+  int count; // Number of FX in this group
+  int columns; // Number of columns for grid layout. TODO: This is a UI feature, this is not the right place for it
+  InstrumentType instType; // InstrumentType::none for non-instrument groups
 };
 
 extern FXName fxNames[256]; // All names

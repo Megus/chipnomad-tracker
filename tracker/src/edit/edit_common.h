@@ -24,6 +24,12 @@ enum class EditCellAction : int {
   multiDecreaseBig
 };
 
+enum class EditFXReturn : int {
+  none,
+  valueChanged,
+  fxScreenRequested,
+};
+
 class EditCellInterface {
   public:
     virtual bool editCell(int col, int row, EditCellAction action) = 0;
@@ -46,5 +52,8 @@ bool applySongMoveUp(chipnomad::Project& p, Rect range);
 void shiftSongColumnUp(chipnomad::Project &project, int col, int startRow);
 EditCellAction convertMultiAction(EditCellAction action);
 bool isMultiAction(EditCellAction action);
+
+EditFXReturn editFX(EditCellAction action, uint8_t* fx, uint8_t* lastValue);
+bool editFXValue(EditCellAction action, uint8_t* fx, uint8_t* lastFX, int octaveSize);
 
 #endif // __EDIT_COMMON_H__

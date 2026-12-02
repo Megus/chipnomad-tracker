@@ -120,38 +120,38 @@ void settingsDrawColHeader(int col, CellState state) {
 
 void settingsDrawField(int col, int row, CellState state) {
   if (row == 0 && col == 0) {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, 2, "Pitch conflict warning");
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(23, 2, appSettings.pitchConflictWarning ? "ON " : "OFF");
   } else if (row == 1 && col == 0) {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, 3, "Mix volume");
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     int mixVolumePercent = (int)(appSettings.mixVolume * 100.0f + 0.5f);
     gfx.printf(23, 3, "%03d%%", mixVolumePercent);
   } else if (row == 2 && col == 0) {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, 4, "Quality");
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     const char* qualityNames[] = {"LOW   ", "MEDIUM", "HIGH  ", "BEST  "};
     gfx.print(23, 4, qualityNames[appSettings.quality]);
   } else if (row == 3 && col == 0) {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, 5, "Sample dithering");
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(23, 5, appSettings.aySampleDithering ? "ON " : "OFF");
   } else if (row == 4 && col == 0) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(0, 6, "Key mapping");
   } else if (row == 5 && col == 0) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(0, 7, "Load font");
   } else if (row == 6 && col == 0) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(0, 8, "Edit color theme");
   } else if (row == 7 && col == 0) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(0, 17, "Quit ChipNomad");
   }
 }

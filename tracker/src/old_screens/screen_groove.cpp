@@ -44,8 +44,8 @@ static ScreenData screen = {
 
 static void init(void) {
   lastValue = 0;
-  screen.cursorRow = 0;
-  screen.cursorCol = 0;
+  cursorRow = 0;
+  cursorCol = 0;
   screen.topRow = 0;
   screen.selectMode = 0;
   screen.selectStartRow = 0;
@@ -107,7 +107,7 @@ static void draw(void) {
   if (audio.engine.player.tracks[state.songTrack].grooveIdx == groove) {
     int row = audio.engine.player.tracks[state.songTrack].grooveRow;
     if (row >= 0 && row < 16) {
-      gfx.setFgColor(theme().playMarkers);
+      gfx.setFgColor(gfx.theme.playMarkers);
       gfx.print(2, 3 + row, ">");
     }
   }
@@ -166,7 +166,7 @@ static int onEdit(int col, int row, EditCellAction action) {
       // Move cursor below pasted data, or to last row if paste extends to end
       int newRow = row + rowsPasted;
       if (newRow > 15) newRow = 15;
-      screen.cursorRow = newRow;
+      cursorRow = newRow;
     }
     fullRedraw();
     handled = 1;

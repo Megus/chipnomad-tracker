@@ -5,8 +5,8 @@
 
 class GfxSDL12 : public Gfx {
   public:
-    GfxSDL12(FontManager& fontManager) : Gfx(fontManager) {}
-    ~GfxSDL12() override;
+    GfxSDL12() {};
+    ~GfxSDL12() = default;
 
     int setup(int* screenWidth, int* screenHeight) override;
     void teardown() override;
@@ -26,7 +26,7 @@ class GfxSDL12 : public Gfx {
     void drawBitmap(Bitmap* bitmap, int x, int y) override;
     int getCharWidth() override;
     int getCharHeight() override;
-    void reloadFont() override;
+    void prepareFont() override;
     void drawHUD() override;
     void setButtonPressed(int buttonIndex, int pressed) override;
 };

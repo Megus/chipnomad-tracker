@@ -168,7 +168,7 @@ void exportCommonDrawCursor(int col, int row) {
 }
 
 void exportCommonDrawField(int col, int row, CellState state) {
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 0) {
     gfx.clearRect(13, 2, 2, 1);

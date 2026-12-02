@@ -5,7 +5,6 @@
 #include "version.h"
 #include "gfx_sdl12.h"
 #include "fonts.h"
-#include "font_manager.h"
 
 #define WINDOW_WIDTH (640)
 #define WINDOW_HEIGHT (480)
@@ -96,11 +95,7 @@ int GfxSDL12::setup(int *screenWidth, int *screenHeight) {
   sprintf(charBuffer, "%s v%s (%s)", appTitle, appVersion, appBuild);
   SDL_WM_SetCaption(charBuffer, NULL);
 
-  currentResolution = fontManager.selectResolution(fontManager.getCurrent(), WINDOW_WIDTH, WINDOW_HEIGHT);
-  if (!currentResolution) {
-    currentResolution = &fontManager.getDefault()->resolutions[1]; // Use 16x24
-  }
-
+  currentResolution = selectFontResolution(WINDOW_WIDTH, WINDOW_HEIGHT);
   createCharSurfaces();
   isDirty = 1;
 
@@ -380,7 +375,7 @@ int GfxSDL12::getCharHeight() {
   return fontH;
 }
 
-void GfxSDL12::reloadFont() {
+void GfxSDL12::prepareFont() {
   for (int i = 0; i < 95; i++) {
     if (charSurfaces[i]) {
       SDL_FreeSurface(charSurfaces[i]);
@@ -388,11 +383,7 @@ void GfxSDL12::reloadFont() {
     }
   }
 
-  currentResolution = fontManager.selectResolution(fontManager.getCurrent(), WINDOW_WIDTH, WINDOW_HEIGHT);
-  if (!currentResolution) {
-    currentResolution = &fontManager.getDefault()->resolutions[1];
-  }
-
+  currentResolution = selectFontResolution(WINDOW_WIDTH, WINDOW_HEIGHT);
   createCharSurfaces();
   isDirty = 1;
 }

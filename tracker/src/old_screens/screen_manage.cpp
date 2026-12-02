@@ -53,10 +53,10 @@ int manageColumnCount(int row) {
 }
 
 void manageDrawStatic(void) {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, "MANAGE PROJECT");
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   gfx.print(0, 2, "Clean unused/duplicate:");
 }
 
@@ -69,7 +69,7 @@ void manageDrawCursor(int col, int row) {
 }
 
 void manageDrawField(int col, int row, CellState state) {
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 1) {
     gfx.print(2, 3, "Phrases and Chains");

@@ -61,7 +61,8 @@ struct ScreenData {
   static ScreenData enterStringOutput(int value, char* str);
   static ScreenData fileBrowser(bool isFolder, const char* title, const char* startPath, const char* extensions, FilePreviewer* previewer, const char* filename);
   static ScreenData fileBrowserOutput(bool isFolder, const char* filePath, const char* folderPath);
-  static ScreenData editFX(int fxIdx, int instrumentIdx);
+  static ScreenData selectFX(chipnomad::FX fx, int instrumentIdx);
+  static ScreenData selectFXOutput(chipnomad::FX fx);
 
   int intValue = 0; // Generic input/output int value
   char* str = nullptr; // Generic input/output string value

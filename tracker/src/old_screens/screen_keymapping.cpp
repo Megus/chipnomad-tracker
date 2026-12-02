@@ -60,19 +60,19 @@ static int getColumnCount(int row) {
 }
 
 static void drawStatic(void) {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, "Key Mapping");
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   for (int i = 0; i < 8; i++) {
     gfx.print(0, i + 2, buttonNames[i]);
   }
 
   if (inputRawCallback) {
-    gfx.setFgColor(theme().textValue);
+    gfx.setFgColor(gfx.theme.textValue);
     gfx.print(0, 14, "Press any key...");
   } else {
-    gfx.setFgColor(theme().textInfo);
+    gfx.setFgColor(gfx.theme.textInfo);
     gfx.print(0, 14, "Tap unmapped key 5x");
     gfx.print(0, 15, "to reset defaults");
   }
@@ -95,11 +95,11 @@ static void drawField(int col, int row, CellState state) {
     if (slot) {
       int isEmpty = (slot->deviceType == InputDeviceType::none);
       if (state == CellState::focus) {
-        gfx.setFgColor(theme().textValue);
+        gfx.setFgColor(gfx.theme.textValue);
       } else if (isEmpty) {
-        gfx.setFgColor(theme().textEmpty);
+        gfx.setFgColor(gfx.theme.textEmpty);
       } else {
-        gfx.setFgColor(theme().textDefault);
+        gfx.setFgColor(gfx.theme.textDefault);
       }
       const char* keyName = input->getKeyName(*slot);
       char trimmed[8];
@@ -107,7 +107,7 @@ static void drawField(int col, int row, CellState state) {
       gfx.print(11 + col * 8, row + 2, trimmed);
     }
   } else if (row == 8) {
-    gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+    gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
     gfx.print(0, 11, "Done");
   }
 }

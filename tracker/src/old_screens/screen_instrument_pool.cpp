@@ -89,7 +89,7 @@ static void draw(void) {
       int instrument = trackState->note.instrument;
       if (instrument >= topRow && instrument < topRow + 16) {
         int y = 3 + (instrument - topRow);
-        gfx.setFgColor(theme().playMarkers);
+        gfx.setFgColor(gfx.theme.playMarkers);
         gfx.print(3, y, "*");
       }
     }
@@ -230,9 +230,9 @@ static int onInput(int isKeyDown, int keys, int tapCount) {
     int oldY = 3 + (oldCursorRow - oldTopRow);
     if (oldCursorRow >= oldTopRow && oldCursorRow < oldTopRow + 16) {
       if (instrumentIsEmpty(state.project, oldCursorRow)) {
-        gfx.setFgColor(theme().textEmpty);
+        gfx.setFgColor(gfx.theme.textEmpty);
       } else {
-        gfx.setFgColor(theme().textDefault);
+        gfx.setFgColor(gfx.theme.textDefault);
       }
       gfx.print(0, oldY, " ");
       gfx.printf(1, oldY, "%02X", oldCursorRow);
@@ -247,7 +247,7 @@ static int onInput(int isKeyDown, int keys, int tapCount) {
 
     // Draw new cursor line
     int newY = 3 + (cursorRow - topRow);
-    gfx.setFgColor(theme().textValue);
+    gfx.setFgColor(gfx.theme.textValue);
     gfx.print(0, newY, ">");
     gfx.printf(1, newY, "%02X", cursorRow);
     if (!instrumentIsEmpty(state.project, cursorRow)) {

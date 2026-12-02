@@ -1,8 +1,6 @@
 #include "screen_export.h"
 #include "gfx.h"
 #include "file_system.h"
-#include "common.h"
-#include "screens.h"
 #include "export/export.h"
 #include <string.h>
 
@@ -15,7 +13,7 @@ static int getColumnCount(int row) {
 
 static void drawStatic(void) {
   exportCommonDrawStatic();
-  gfx.setFgColor(theme().textValue);
+  gfx.setFgColor(gfx.theme.textValue);
   gfx.print(0, 10, "PSG");
 }
 
@@ -29,7 +27,7 @@ static void drawCursor(int col, int row) {
 static void drawField(int col, int row, CellState state) {
   if (row < SCR_EXPORT_ROWS) return exportCommonDrawField(col, row, state);
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == SCR_EXPORT_ROWS) {
     gfx.print(13, 10, "Export");

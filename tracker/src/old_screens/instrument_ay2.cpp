@@ -243,7 +243,7 @@ static void drawField(int col, int row, CellState state) {
   InstrumentAY2* ay2 = &state.project->instruments[cInstrument].chip.ay2;
   int y = rowToY(row);
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (col == 0) {
     switch (row) {
@@ -284,10 +284,10 @@ static void drawField(int col, int row, CellState state) {
         break;
       case 5: // Envelope pitch/N
         // Draw the label for this row
-        gfx.setFgColor(theme().textDefault);
+        gfx.setFgColor(gfx.theme.textDefault);
         gfx.print(COL_RIGHT_X, y, isAutoEnv ? "N    " : "Pitch");
         // Draw the value
-        gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+        gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
         gfx.clearRect(COL_RIGHT_VAL, y, 2, 1);
         if (isAutoEnv) {
           gfx.print(COL_RIGHT_VAL, y, byteToHex(ay2->oscEnvelope.autoEnvN));
@@ -297,10 +297,10 @@ static void drawField(int col, int row, CellState state) {
         break;
       case 6: // Envelope fine/D
         // Draw the label for this row
-        gfx.setFgColor(theme().textDefault);
+        gfx.setFgColor(gfx.theme.textDefault);
         gfx.print(COL_RIGHT_X, y, isAutoEnv ? "D    " : "Fine ");
         // Draw the value
-        gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+        gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
         gfx.clearRect(COL_RIGHT_VAL, y, 2, 1);
         if (isAutoEnv) {
           gfx.print(COL_RIGHT_VAL, y, byteToHex(ay2->oscEnvelope.autoEnvD));
@@ -321,16 +321,16 @@ static void drawField(int col, int row, CellState state) {
         break;
       case 10: // FM depth (visible for all soft osc types)
         // Draw the value
-        gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+        gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
         gfx.print(COL_RIGHT_VAL, y, byteToHex(ay2->oscSoftware.fmDepth));
         break;
       case 11: // Software osc P1
         if (softwareOscHasP1(ay2->oscSoftware.type)) {
           // Draw the label for this row
-          gfx.setFgColor(theme().textDefault);
+          gfx.setFgColor(gfx.theme.textDefault);
           gfx.print(COL_RIGHT_X, y, softwareOscP1Name(ay2->oscSoftware.type));
           // Draw the value
-          gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+          gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
           gfx.clearRect(COL_RIGHT_VAL, y, 2, 1);
           uint8_t* p1 = softwareOscP1Ptr(&ay2->oscSoftware);
           if (p1) gfx.print(COL_RIGHT_VAL, y, byteToHex(*p1));
@@ -344,7 +344,7 @@ static void drawField(int col, int row, CellState state) {
               renderAYWavetablePreview(wavetablePreviewBitmap, p->ayWavetables[*p1], isYM);
 
               // Draw preview after the value (at x=29, 2 chars after value at x=26-27)
-              gfx.setFgColor(theme().textInfo);
+              gfx.setFgColor(gfx.theme.textInfo);
               gfx.drawBitmap(wavetablePreviewBitmap, 29, y);
             }
           } else {
@@ -359,10 +359,10 @@ static void drawField(int col, int row, CellState state) {
       case 12: // Software osc P2
         if (softwareOscHasP2(ay2->oscSoftware.type)) {
           // Draw the label for this row
-          gfx.setFgColor(theme().textDefault);
+          gfx.setFgColor(gfx.theme.textDefault);
           gfx.print(COL_RIGHT_X, y, softwareOscP2Name(ay2->oscSoftware.type));
           // Draw the value
-          gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+          gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
           gfx.clearRect(COL_RIGHT_VAL, y, 2, 1);
           uint8_t* p2 = softwareOscP2Ptr(&ay2->oscSoftware);
           if (p2) gfx.print(COL_RIGHT_VAL, y, byteToHex(*p2));
@@ -543,7 +543,7 @@ static int onEdit(int col, int row, EditCellAction action) {
                     renderAYWavetablePreview(wavetablePreviewBitmap, p->ayWavetables[*p1], isYM);
 
                     int y = rowToY(11);
-                    gfx.setFgColor(theme().textInfo);
+                    gfx.setFgColor(gfx.theme.textInfo);
                     gfx.drawBitmap(wavetablePreviewBitmap, 29, y);
                   }
                 }

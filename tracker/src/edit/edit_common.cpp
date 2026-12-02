@@ -75,6 +75,7 @@ bool edit8withLimit(EditCellAction action, uint8_t* value, uint8_t* lastValue, u
   if (value16 == EMPTY_VALUE_8) {
     value16 = EMPTY_VALUE_16;
   }
+  if (lastValue16 > max) lastValue16 = max; // TODO: Not sure about this guard, may need to test more
 
   bool handled = edit16withLimit(action, &value16, &lastValue16, bigStep, max);
 
@@ -355,3 +356,53 @@ void shiftSongColumnUp(chipnomad::Project &p, int col, int startRow) {
   p.song[PROJECT_MAX_LENGTH - 1][col] = EMPTY_VALUE_16;
 }
 
+EditFXReturn editFX(EditCellAction action, uint8_t* fx, uint8_t* lastValue) {
+  EditFXReturn result = EditFXReturn::none;
+  action = convertMultiAction(action);
+
+  if (action == EditCellAction::clear) {
+    // Clear FX
+    if (fx[0] != EMPTY_VALUE_8) {
+      lastValue[0] = fx[0];
+      lastValue[1] = fx[1];
+    }
+    fx[0] = EMPTY_VALUE_8;
+    fx[1] = 0;
+    result = EditFXReturn::valueChanged;
+  } else if (action == EditCellAction::tap) {
+    // Insert last FX
+    if (fx[0] == EMPTY_VALUE_8) {
+      fx[0] = lastValue[0];
+      fx[1] = lastValue[1];
+    }
+    lastValue[0] = fx[0];
+    lastValue[1] = fx[1];
+    result = EditFXReturn::valueChanged;
+  } else if (action == EditCellAction::increase && fx[0] != EMPTY_VALUE_8) {
+    // Next FX
+    if (fx[0] < chipnomad::fxTotalCount - 1) fx[0]++;
+    lastValue[0] = fx[0];
+    result = EditFXReturn::valueChanged;
+  } else if (action == EditCellAction::decrease && fx[0] != EMPTY_VALUE_8) {
+    // Previous FX
+    if (fx[0] > 0) fx[0]--;
+    lastValue[0] = fx[0];
+    result = EditFXReturn::valueChanged;
+  } else if (action == EditCellAction::increaseBig || action == EditCellAction::decreaseBig) {
+    // Show FX select screen with instrument context
+    result = EditFXReturn::fxScreenRequested;
+  }
+  return result;
+}
+
+bool editFXValue(EditCellAction action, uint8_t* fx, uint8_t* lastFX, int octaveSize) {
+  using namespace chipnomad;
+
+  action = convertMultiAction(action);
+
+  uint8_t bigStep = 16;
+  // Note-setting FX: use octave size for big step
+  if (fx[0] == fxENT || fx[0] == fxTNN || fx[0] == fxENN || fx[0] == fxSFN) bigStep = octaveSize;
+
+  return edit8noLimit(action, &fx[1], &lastFX[1], bigStep);
+}

@@ -39,10 +39,10 @@ void ScreenFileBrowser::draw() {
 }
 
 void ScreenFileBrowser::drawStatic() {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, title);
 
-  gfx.setFgColor(theme().textInfo);
+  gfx.setFgColor(gfx.theme.textInfo);
   if (strlen(currentPath) <= 80) {
     gfx.print(0, 1, currentPath);
   } else {
@@ -56,10 +56,10 @@ void ScreenFileBrowser::drawCell(int col, int row, CellState state) {
 
   // Draw cursor and set item text color
   if (row == cursorRow) {
-    gfx.setFgColor(theme().textValue);
+    gfx.setFgColor(gfx.theme.textValue);
     gfx.print(0, y, ">");
   } else {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, y, " ");
   }
 
@@ -90,9 +90,9 @@ void ScreenFileBrowser::drawCell(int col, int row, CellState state) {
     int idx = getEntryIndexForRow(row);
 
     if (isFolderMode) {
-      gfx.setFgColor(entries[idx].isDirectory ? theme().textDefault : theme().textInfo);
+      gfx.setFgColor(entries[idx].isDirectory ? gfx.theme.textDefault : gfx.theme.textInfo);
     } else {
-      gfx.setFgColor(theme().textDefault);
+      gfx.setFgColor(gfx.theme.textDefault);
     }
 
     const char* name = entries[idx].name;

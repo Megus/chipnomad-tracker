@@ -4,7 +4,6 @@
 #include <queue>
 #include "mainloop.h"
 #include "gfx.h"
-#include "font_manager.h"
 #include "audio_device.h"
 #include "file_system.h"
 #include "assets.h"
@@ -15,7 +14,7 @@
 
 class TrackerApp: public App, public EventDispatcher {
   public:
-    TrackerApp(Gfx& gfx, FontManager& fontManager, AudioDevice& audio, FileSystem& file, Assets& assets, InputUtils& inputUtils);
+    TrackerApp(Gfx& gfx, AudioDevice& audio, FileSystem& file, Assets& assets, InputUtils& inputUtils);
     ~TrackerApp() = default;
 
     bool setup() override;
@@ -27,7 +26,6 @@ class TrackerApp: public App, public EventDispatcher {
 
   protected:
     Gfx& gfx;
-    FontManager& fontManager;
     AudioDevice& audioDevice;
     FileSystem& file;
     Assets& assets;

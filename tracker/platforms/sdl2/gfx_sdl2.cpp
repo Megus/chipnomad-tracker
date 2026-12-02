@@ -5,7 +5,6 @@
 #include <SDL2/SDL.h>
 #include "version.h"
 #include "gfx_sdl2.h"
-#include "font_manager.h"
 #include "fonts.h"
 
 #ifdef TOUCH_INPUT
@@ -148,7 +147,7 @@ int GfxSDL2::setup(int *screenWidth, int *screenHeight) {
     screenH = drawableH;
   }
 
-  currentResolution = fontManager.selectResolution(fontManager.getCurrent(), screenW, screenH);
+  currentResolution = selectFontResolution(screenW, screenH);
   if (currentResolution) {
     charW = currentResolution->charWidth;
     charH = currentResolution->charHeight;
@@ -450,13 +449,13 @@ int GfxSDL2::getCharHeight() {
   return charH;
 }
 
-void GfxSDL2::reloadFont() {
+void GfxSDL2::prepareFont() {
   if (fontTexture) {
     SDL_DestroyTexture(fontTexture);
     fontTexture = NULL;
   }
 
-  currentResolution = fontManager.selectResolution(fontManager.getCurrent(), screenW, screenH);
+  currentResolution = selectFontResolution(screenW, screenH);
   if (currentResolution) {
     charW = currentResolution->charWidth;
     charH = currentResolution->charHeight;

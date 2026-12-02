@@ -95,8 +95,8 @@ static ScreenData screen = {
 };
 
 static void init(void) {
-  screen.cursorRow = 1;  // Start on the editor row
-  screen.cursorCol = 0;
+  cursorRow = 1;  // Start on the editor row
+  cursorCol = 0;
   screen.topRow = 0;
   wavetableIdx = 0;
 
@@ -139,7 +139,7 @@ static void updatePreviews(void) {
 static void setup(int input) {
   wavetableIdx = input & 0xff;
   screen.selectMode = -1;
-  screen.cursorRow = 1;  // Always start on the editor row when switching wavetables
+  cursorRow = 1;  // Always start on the editor row when switching wavetables
 }
 
 static void fullRedraw(void) {
@@ -437,7 +437,7 @@ static int onEdit(int col, int row, EditCellAction action) {
       int isYM = p->chipSetup.ay.isYM;
       if (previewBitmap) {
         renderAYWavetablePreview(previewBitmap, p->ayWavetables[wavetableIdx], isYM);
-        gfx.setFgColor(theme().textInfo);
+        gfx.setFgColor(gfx.theme.textInfo);
         gfx.drawBitmap(previewBitmap, 2, 8);
       }
     }
@@ -454,14 +454,14 @@ static int inputScreenNavigation(int keys, int tapCount) {
     return 1;
   } else if (keys == (keyShift | keyOpt)) {
     // Copy wavetable (only when editing wavetable data, not on button row)
-    if (screen.cursorRow == 1) {
+    if (cursorRow == 1) {
       copyAYWavetable(wavetableIdx);
       screenMessage(MESSAGE_TIME, "Copied wavetable");
     }
     return 1;
   } else if (keys == (keyShift | keyEdit)) {
     // Paste wavetable (only when editing wavetable data, not on button row)
-    if (screen.cursorRow == 1) {
+    if (cursorRow == 1) {
       pasteAYWavetable(wavetableIdx);
       projectModified = 1;
       fullRedraw();

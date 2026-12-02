@@ -3,11 +3,9 @@
 #include <string.h>
 
 #include "gfx.h"
-#include "font_manager.h"
 #include "mainloop.h"
 #include "app.h"
 #include "file_system.h"
-#include "font_manager.h"
 
 #if defined(SDL12_BUILD)
 // SDL1.2 includes
@@ -32,19 +30,18 @@
 int main(int argv, char** args) {
   // Initialize platform-specific implementations of the core library
   // There are only SDL1.2 and SDL2 currently, with SDL2 being the default.
-  FontManager fontManager = FontManager();
   FileSystem fileSystem = FileSystem();
 
 #if defined(SDL12_BUILD)
   InputUtilsSDL12 inputUtils = InputUtilsSDL12();
   AudioDeviceSDL12 audioDevice = AudioDeviceSDL12();
-  GfxSDL12 gfx = GfxSDL12(fontManager);
+  GfxSDL12 gfx = GfxSDL12();
   MainLoopSDL12 mainLoop = MainLoopSDL12(gfx);
   AssetsSDL12 assets = AssetsSDL12();
 #else
   InputUtilsSDL2 inputUtils = InputUtilsSDL2();
   AudioDeviceSDL2 audioDevice = AudioDeviceSDL2();
-  GfxSDL2 gfx = GfxSDL2(fontManager);
+  GfxSDL2 gfx = GfxSDL2();
   MainLoopSDL2 mainLoop = MainLoopSDL2(gfx);
 #if defined(ANDROID_BUILD)
   AssetsAndroid assets = AssetsAndroid();
@@ -53,7 +50,7 @@ int main(int argv, char** args) {
 #endif
 #endif
 
-  TrackerApp app = TrackerApp(gfx, fontManager, audioDevice, fileSystem, assets, inputUtils);
+  TrackerApp app = TrackerApp(gfx, audioDevice, fileSystem, assets, inputUtils);
 
   app.setup();
   mainLoop.run(app);

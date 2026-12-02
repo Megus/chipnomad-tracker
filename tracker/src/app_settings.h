@@ -3,22 +3,9 @@
 
 #include "file_system.h"
 #include "input_utils.h"
+#include "gfx.h"
 #include "tracker_constants.h"
 #include "chipnomad_constants.h"
-
-// ChipNomad color theme. RGB colors
-struct ColorTheme {
-  int background;
-  int textEmpty;
-  int textInfo;
-  int textDefault;
-  int textValue;
-  int textTitles;
-  int playMarkers;
-  int cursor;
-  int selection;
-  int warning;
-};
 
 class AppSettings {
   public:

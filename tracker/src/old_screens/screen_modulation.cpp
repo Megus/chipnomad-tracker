@@ -235,7 +235,7 @@ static void drawField(int col, int row, CellState state) {
   int modIdx = getModIndex(col, row);
   Modulation* mod = &state.project->instruments[cInstrument].modulation[modIdx];
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   switch (modRow) {
     case 0: // Type (on header row)
@@ -260,13 +260,13 @@ static void drawField(int col, int row, CellState state) {
       if (paramIdx >= paramCount(mod->type)) break;
 
       // Draw the label
-      gfx.setFgColor(theme().textDefault);
+      gfx.setFgColor(gfx.theme.textDefault);
       gfx.clearRect(labelX, y, 6, 1);
       const char* label = paramLabel(mod->type, paramIdx);
       if (label) gfx.print(labelX, y, label);
 
       // Draw the value
-      gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+      gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
       gfx.clearRect(valX, y, 6, 1);
 
       if (mod->type == ModulationType::AHD || mod->type == ModulationType::ADSR) {

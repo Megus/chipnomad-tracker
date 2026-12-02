@@ -44,10 +44,10 @@ static int getColumnCount(int row) {
 }
 
 static void drawStatic(void) {
-  gfx.setFgColor(theme().textTitles);
+  gfx.setFgColor(gfx.theme.textTitles);
   gfx.print(0, 0, "PITCH TABLE");
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   gfx.print(0, 2, "Name");
 }
 
@@ -64,7 +64,7 @@ static void drawCursor(int col, int row) {
 }
 
 static void drawField(int col, int row, CellState state) {
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row == 0) {
     gfx.clearRect(7, 2, PROJECT_PITCH_TABLE_TITLE_LENGTH, 1);

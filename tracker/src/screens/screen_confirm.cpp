@@ -10,12 +10,12 @@ void ScreenConfirm::setup(const ScreenData& input) {
 }
 
 void ScreenConfirm::drawStatic() {
-  gfx.setFgColor(theme().selection);
+  gfx.setFgColor(gfx.theme.selection);
   gfx.print(0, 8, message);
 }
 
 void ScreenConfirm::drawCell(int col, int row, CellState state) {
-  gfx.setFgColor(col == cursorCol ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(col == cursorCol ? gfx.theme.textValue : gfx.theme.textDefault);
   if (col == 0) {
     gfx.print(0, 10, col == cursorCol ? "> OK" : "  OK");
   } else {

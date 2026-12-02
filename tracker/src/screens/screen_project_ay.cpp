@@ -10,7 +10,7 @@ int chipClockLength = 0;
 void ScreenPartialProjectAY::drawStatic() {
   Gfx& gfx = screen.gfx;
 
-  gfx.setFgColor(screen.theme().textDefault);
+  gfx.setFgColor(screen.gfx.theme.textDefault);
   gfx.print(0, 11, "Subtype");
   gfx.print(0, 12, "Stereo");
   gfx.print(0, 13, "Stereo width");
@@ -48,7 +48,7 @@ void ScreenPartialProjectAY::drawCell(int col, int row, CellState state) {
   int startRow = screen.kCommonRowCount;
   Gfx& gfx = screen.gfx;
 
-  gfx.setFgColor(state == CellState::focus ? screen.theme().textValue : screen.theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? screen.gfx.theme.textValue : screen.gfx.theme.textDefault);
 
   if (row == startRow) {
     gfx.clearRect(13, 11, 9, 1);

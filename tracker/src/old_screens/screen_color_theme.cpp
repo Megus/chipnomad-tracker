@@ -95,16 +95,16 @@ static const char* colorNames[] = {
 
 static int* getColorPtr(int row) {
   switch (row) {
-    case 0: return &theme().background;
-    case 1: return &theme().textEmpty;
-    case 2: return &theme().textInfo;
-    case 3: return &theme().textDefault;
-    case 4: return &theme().textValue;
-    case 5: return &theme().textTitles;
-    case 6: return &theme().playMarkers;
-    case 7: return &theme().cursor;
-    case 8: return &theme().selection;
-    case 9: return &theme().warning;
+    case 0: return &gfx.theme.background;
+    case 1: return &gfx.theme.textEmpty;
+    case 2: return &gfx.theme.textInfo;
+    case 3: return &gfx.theme.textDefault;
+    case 4: return &gfx.theme.textValue;
+    case 5: return &gfx.theme.textTitles;
+    case 6: return &gfx.theme.playMarkers;
+    case 7: return &gfx.theme.cursor;
+    case 8: return &gfx.theme.selection;
+    case 9: return &gfx.theme.warning;
     default: return NULL;
   }
 }
@@ -166,7 +166,7 @@ void colorThemeDrawCursor(int col, int row) {
 
 void colorThemeDrawRowHeader(int row, CellState state) {
   if (row < 10) {
-    gfx.setFgColor(theme().textDefault);
+    gfx.setFgColor(gfx.theme.textDefault);
     gfx.print(0, row + 2, colorNames[row]);
 
     // Draw color preview as part of row header
@@ -174,7 +174,7 @@ void colorThemeDrawRowHeader(int row, CellState state) {
     if (colorPtr) {
       gfxSetBgColor(*colorPtr);
       gfx.print(26, row + 2, "   ");
-      gfxSetBgColor(theme().background);
+      gfxSetBgColor(gfx.theme.background);
     }
   }
 }
@@ -183,7 +183,7 @@ void colorThemeDrawColHeader(int col, CellState state) {
 }
 
 void colorThemeDrawField(int col, int row, CellState state) {
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   if (row < 10) {
     int* colorPtr = getColorPtr(row);

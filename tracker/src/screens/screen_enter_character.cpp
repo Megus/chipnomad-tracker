@@ -55,7 +55,7 @@ void ScreenEnterCharacter::setup(const ScreenData& input) {
 }
 
 void ScreenEnterCharacter::drawStatic() {
-  gfx.setFgColor(theme().textInfo);
+  gfx.setFgColor(gfx.theme.textInfo);
   gfx.print(12, 18, isUppercase ? "SHIFT: lowercase" : "SHIFT: uppercase");
 }
 

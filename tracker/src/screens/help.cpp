@@ -1,13 +1,12 @@
-#include "help.h"
-#include <string.h>
 #include <stdio.h>
+#include "help.h"
 #include "utils.h"
-#include "chipnomad_lib.h"
 #include "gfx.h"
 #include "misc.h"
 
 // Helper function to get modulation type name
-static const char* getModulationTypeName(ModulationType type) {
+static const char* getModulationTypeName(chipnomad::ModulationType type) {
+  using namespace chipnomad;
   switch (type) {
     case ModulationType::ADSR: return "ADSR";
     case ModulationType::AHD: return "AHD";
@@ -17,7 +16,8 @@ static const char* getModulationTypeName(ModulationType type) {
 }
 
 // Helper function to get parameter name based on modulation type
-static const char* getModulationParamName(ModulationType type, int paramIdx) {
+static const char* getModulationParamName(chipnomad::ModulationType type, int paramIdx) {
+  using namespace chipnomad;
   switch (type) {
     case ModulationType::ADSR:
       switch (paramIdx) {
@@ -48,7 +48,9 @@ static const char* getModulationParamName(ModulationType type, int paramIdx) {
   }
 }
 
-const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
+const char* helpFXHint(chipnomad::Project& p, uint8_t* fx, bool isTable, uint8_t instrumentIdx) {
+  using namespace chipnomad;
+
   static const int bufferSize = 41; // Max length of a hint string
   static char buffer[bufferSize];
 
@@ -75,7 +77,7 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
       snprintf(buffer, bufferSize, "Vibrato: speed %hhu, depth %hhu", (fx[1] & 0xf0) >> 4, (fx[1] & 0xf));
       break;
     case fxPBN: // Pitch bend
-      if (state.project->linearPitch) {
+      if (p.linearPitch) {
         // Linear pitch mode: show in semitones (value * 25 cents / 100 cents per semitone)
         float semitones = (int8_t)fx[1] * 0.25f;
         snprintf(buffer, bufferSize, "Pitch bend %+.2f semitones per step", semitones);
@@ -157,7 +159,7 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
       // Amount FX
       int modSlot = (fx[0] - fxM1A) / 5; // 0-3
       if (instrumentIdx != EMPTY_VALUE_8 && instrumentIdx < PROJECT_MAX_INSTRUMENTS) {
-        ModulationType modType = state.project->instruments[instrumentIdx].modulation[modSlot].type;
+        ModulationType modType = p.instruments[instrumentIdx].modulation[modSlot].type;
         snprintf(buffer, bufferSize, "Mod %d %s amount %+hhd (relative)", modSlot + 1, getModulationTypeName(modType), (int8_t)fx[1]);
       } else {
         snprintf(buffer, bufferSize, "Mod %d amount %+hhd (relative)", modSlot + 1, (int8_t)fx[1]);
@@ -172,7 +174,7 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
       int modSlot = (fx[0] - fxM1A) / 5; // 0-3
       int paramIdx = (fx[0] - fxM1A) % 5 - 1; // 0-3 (subtract 1 because M1A is amount)
       if (instrumentIdx != EMPTY_VALUE_8 && instrumentIdx < PROJECT_MAX_INSTRUMENTS) {
-        ModulationType modType = state.project->instruments[instrumentIdx].modulation[modSlot].type;
+        ModulationType modType = p.instruments[instrumentIdx].modulation[modSlot].type;
         const char* paramName = getModulationParamName(modType, paramIdx);
         snprintf(buffer, bufferSize, "Mod %d %s %s: %+hhd (relative)", modSlot + 1, getModulationTypeName(modType), paramName, (int8_t)fx[1]);
       } else {
@@ -222,9 +224,8 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
       break;
     case fxENT: // Envelope note
       note = fx[1];
-      if (note >= state.project->pitchTable.length - state.project->pitchTable.octaveSize * 4)
-        note = state.project->pitchTable.length - 1 - state.project->pitchTable.octaveSize * 4;
-      snprintf(buffer, bufferSize, "Envelope note %s", noteName(state.project, note));
+      if (note >= p.pitchTable.length - p.pitchTable.octaveSize * 4) note = p.pitchTable.length - 1 - p.pitchTable.octaveSize * 4;
+      snprintf(buffer, bufferSize, "Envelope note %s", p.noteName(note));
       break;
     case fxEPT: // Envelope period offset
       snprintf(buffer, bufferSize, "Envelope period: %+hhd (relative)", fx[1]);
@@ -238,9 +239,8 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
     // Common AY FX
     case fxTNN: // Tone specific note
       note = fx[1];
-      if (note >= state.project->pitchTable.length)
-        note = state.project->pitchTable.length - 1;
-      snprintf(buffer, bufferSize, "Tone note %s", noteName(state.project, note));
+      if (note >= p.pitchTable.length) note = p.pitchTable.length - 1;
+      snprintf(buffer, bufferSize, "Tone note %s", p.noteName(note));
       break;
     case fxTNP: // Tone pitch offset
       snprintf(buffer, bufferSize, "Tone pitch: %+hhd (relative)", (int8_t)fx[1]);
@@ -253,9 +253,8 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
       break;
     case fxENN: // Envelope specific note
       note = fx[1];
-      if (note >= state.project->pitchTable.length)
-        note = state.project->pitchTable.length - 1;
-      snprintf(buffer, bufferSize, "Envelope note %s", noteName(state.project, note));
+      if (note >= p.pitchTable.length) note = p.pitchTable.length - 1;
+      snprintf(buffer, bufferSize, "Envelope note %s", p.noteName(note));
       break;
     case fxENP: // Envelope pitch offset
       snprintf(buffer, bufferSize, "Envelope pitch: %+hhd (relative)", (int8_t)fx[1]);
@@ -275,9 +274,8 @@ const char* helpFXHint(uint8_t* fx, int isTable, uint8_t instrumentIdx) {
     }
     case fxSFN: // Software oscillator specific note
       note = fx[1];
-      if (note >= state.project->pitchTable.length)
-        note = state.project->pitchTable.length - 1;
-      snprintf(buffer, bufferSize, "Software osc note %s", noteName(state.project, note));
+      if (note >= p.pitchTable.length) note = p.pitchTable.length - 1;
+      snprintf(buffer, bufferSize, "Software osc note %s", p.noteName(note));
       break;
     case fxSFP: // Software oscillator pitch offset
       snprintf(buffer, bufferSize, "Software osc pitch: %+hhd (relative)", (int8_t)fx[1]);
@@ -317,6 +315,7 @@ static const char* fxHelpText[256] = {nullptr};
 static bool fxHelpTextInitialized = false;
 
 static void initFxHelpText() {
+  using namespace chipnomad;
   if (fxHelpTextInitialized) return;
 
   fxHelpText[fxARP] = "Arpeggio\nFast arpeggio through 3 notes\nwith the specified intervals";
@@ -400,7 +399,8 @@ static void initFxHelpText() {
   fxHelpTextInitialized = true;
 }
 
-const char* helpFXDescription(enum FX fxIdx, uint8_t instrumentIdx) {
+const char* helpFXDescription(chipnomad::Project& p, chipnomad::FX fxIdx, uint8_t instrumentIdx) {
+  using namespace chipnomad;
   initFxHelpText(); // Initialize on first use
 
   static const int bufferSize = 120;
@@ -414,7 +414,7 @@ const char* helpFXDescription(enum FX fxIdx, uint8_t instrumentIdx) {
     if (paramIdx == 0) {
       // Amount FX
       if (instrumentIdx != EMPTY_VALUE_8 && instrumentIdx < PROJECT_MAX_INSTRUMENTS) {
-        ModulationType modType = state.project->instruments[instrumentIdx].modulation[modSlot].type;
+        ModulationType modType = p.instruments[instrumentIdx].modulation[modSlot].type;
         snprintf(buffer, bufferSize, "Mod %d Amount (relative)\n%s: Offsets modulation\namount",
                 modSlot + 1, getModulationTypeName(modType));
       } else {
@@ -423,7 +423,7 @@ const char* helpFXDescription(enum FX fxIdx, uint8_t instrumentIdx) {
     } else {
       // Parameter FX
       if (instrumentIdx != EMPTY_VALUE_8 && instrumentIdx < PROJECT_MAX_INSTRUMENTS) {
-        ModulationType modType = state.project->instruments[instrumentIdx].modulation[modSlot].type;
+        ModulationType modType = p.instruments[instrumentIdx].modulation[modSlot].type;
 
         // Generate context-specific description
         switch (modType) {
@@ -471,17 +471,16 @@ const char* helpFXDescription(enum FX fxIdx, uint8_t instrumentIdx) {
   return (const char*)"";
 }
 
-void drawFXHelp(enum FX fxIdx, uint8_t instrumentIdx) {
-  const char* helpText = helpFXDescription(fxIdx, instrumentIdx);
+void drawFXHelp(Gfx& gfx, chipnomad::Project& p, chipnomad::FX fxIdx, uint8_t instrumentIdx) {
+  const char* helpText = helpFXDescription(p, fxIdx, instrumentIdx);
   if (!helpText || !helpText[0]) return;
-
 
   char line[41];
   int y = 1;
   int pos = 0;
   int lineStart = 0;
 
-  gfx.setFgColor(theme().textValue);
+  gfx.setFgColor(gfx.theme.textValue);
 
   while (helpText[pos] && y <= 5) {
     if (helpText[pos] == '\n' || pos - lineStart >= 39) {
@@ -489,7 +488,7 @@ void drawFXHelp(enum FX fxIdx, uint8_t instrumentIdx) {
       if (len > 39) len = 39;
       copyString(line, &helpText[lineStart], len);
       gfx.print(1, y++, line);
-      gfx.setFgColor(theme().textDefault);
+      gfx.setFgColor(gfx.theme.textDefault);
 
       if (helpText[pos] == '\n') {
         pos++;

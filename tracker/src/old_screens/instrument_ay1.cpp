@@ -32,7 +32,7 @@ static int getColumnCount(int row) {
 static void drawStatic(void) {
   instrumentCommonDrawStatic();
 
-  gfx.setFgColor(theme().textDefault);
+  gfx.setFgColor(gfx.theme.textDefault);
   gfx.print(0, 6, "Tone");
   gfx.print(0, 7, "Noise");
   gfx.print(0, 8, "Env");
@@ -83,7 +83,7 @@ static void drawCursor(int col, int row) {
 static void drawField(int col, int row, CellState state) {
   if (row < 3) return instrumentCommonDrawField(col, row, state);
 
-  gfx.setFgColor(state == CellState::focus ? theme().textValue : theme().textDefault);
+  gfx.setFgColor(state == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
 
   uint8_t defaultMixer = state.project->instruments[cInstrument].chip.ay.defaultMixer;
   int hasTone = (defaultMixer & 0x01) != 0;

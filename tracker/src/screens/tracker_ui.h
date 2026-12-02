@@ -13,7 +13,7 @@
 
 class TrackerUI : public EventHandler {
   public:
-    TrackerUI(Gfx& gfx, FontManager& fontManager, AudioManager& audio, FileSystem& file, InputUtils& input, EventDispatcher& dispatcher, TrackerState& state);
+    TrackerUI(Gfx& gfx, AudioManager& audio, FileSystem& file, InputUtils& input, EventDispatcher& dispatcher, TrackerState& state);
     virtual ~TrackerUI();
 
     void draw();
@@ -33,7 +33,6 @@ class TrackerUI : public EventHandler {
     void setProject(chipnomad::Project* project);
 
     Gfx& gfx;
-    FontManager& fontManager;
     AudioManager& audio;
     FileSystem& file;
     InputUtils& input;

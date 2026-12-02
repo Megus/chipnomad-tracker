@@ -30,7 +30,7 @@ void Screen::drawSelectionBorder(const Rect& range, bool draw) {
   Rect r = getSelectionRect(range);
   if (r.x < 0 || r.y < 0 || r.w <= 0 || r.h <= 0) return; // Rect validation
 
-  gfx.setFgColor(draw ? theme().selection : theme().background);
+  gfx.setFgColor(draw ? gfx.theme.selection : gfx.theme.background);
   gfx.rect(r);
 }
 
@@ -59,21 +59,20 @@ void Screen::validateCursorPosition() {
 }
 
 void Screen::setCellColor(CellState state, bool isEmpty, bool hasContent) {
-  const ColorTheme& t = theme();
-  int color = t.textInfo;
+  int color = gfx.theme.textInfo;
 
   if (state == CellState::selected) {
     if (isEmpty) {
-      color = t.textEmpty;
+      color = gfx.theme.textEmpty;
     } else {
-      color = t.selection;
+      color = gfx.theme.selection;
     }
   } else if (state == CellState::focus) {
-    color = t.textDefault;
+    color = gfx.theme.textDefault;
   } else if (isEmpty) {
-    color = t.textEmpty;
+    color = gfx.theme.textEmpty;
   } else if (hasContent) {
-    color = t.textValue;
+    color = gfx.theme.textValue;
   }
 
   gfx.setFgColor(color);
