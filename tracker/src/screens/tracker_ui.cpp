@@ -15,6 +15,7 @@
 #include "screen_enter_character.h"
 #include "screen_enter_string.h"
 #include "screen_file_browser.h"
+#include "screen_select_fx.h"
 
 TrackerUI::TrackerUI(Gfx& gfx, AudioManager& audio, FileSystem& file, InputUtils& input, EventDispatcher& events, TrackerState& state):
   gfx(gfx),
@@ -34,6 +35,7 @@ TrackerUI::TrackerUI(Gfx& gfx, AudioManager& audio, FileSystem& file, InputUtils
   screens[ScreenEnum::enterCharacter] = new ScreenEnterCharacter(state, events, gfx);
   screens[ScreenEnum::enterString] = new ScreenEnterString(state, events, gfx);
   screens[ScreenEnum::fileBrowser] = new ScreenFileBrowser(state, events, gfx, file);
+  screens[ScreenEnum::selectFX] = new ScreenSelectFX(state, events, gfx);
 
   // Remaining initialization
   waveDisplay = new WaveformDisplay(gfx);

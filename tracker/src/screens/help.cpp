@@ -476,18 +476,19 @@ void drawFXHelp(Gfx& gfx, chipnomad::Project& p, chipnomad::FX fxIdx, uint8_t in
   if (!helpText || !helpText[0]) return;
 
   char line[41];
-  int y = 1;
+  int y = 2;
   int pos = 0;
   int lineStart = 0;
 
+  gfx.clearRect({.x = 0, .y = 2, .w = 35, .h = 4});
   gfx.setFgColor(gfx.theme.textValue);
 
-  while (helpText[pos] && y <= 5) {
-    if (helpText[pos] == '\n' || pos - lineStart >= 39) {
+  while (helpText[pos] && y <= 6) {
+    if (helpText[pos] == '\n' || pos - lineStart >= 35) {
       int len = pos - lineStart;
-      if (len > 39) len = 39;
-      copyString(line, &helpText[lineStart], len);
-      gfx.print(1, y++, line);
+      if (len > 35) len = 35;
+      copyString(line, &helpText[lineStart], len + 1);
+      gfx.print(0, y++, line);
       gfx.setFgColor(gfx.theme.textDefault);
 
       if (helpText[pos] == '\n') {
@@ -502,8 +503,8 @@ void drawFXHelp(Gfx& gfx, chipnomad::Project& p, chipnomad::FX fxIdx, uint8_t in
   // Print remaining text if any
   if (lineStart < pos && y <= 5) {
     int len = pos - lineStart;
-    if (len > 39) len = 39;
-    copyString(line, &helpText[lineStart], len);
-    gfx.print(1, y, line);
+    if (len > 35) len = 35;
+    copyString(line, &helpText[lineStart], len + 1);
+    gfx.print(0, y, line);
   }
 }

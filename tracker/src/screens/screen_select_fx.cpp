@@ -61,7 +61,7 @@ int ScreenSelectFX::getGroupY(int group) {
     if (c != currentGroup) {
       y += 2;
     } else {
-      y += groupStartRows[c + 1] + 2;
+      y += (groupStartRows[c + 1] - groupStartRows[c]) + 2;
     }
   }
   return y;
@@ -90,13 +90,15 @@ void ScreenSelectFX::drawCell(int col, int row, CellState cellState) {
   int rowInGroup = row - groupStartRows[group];
   int fxIdx = rowInGroup * fxGroup.columns + col;
 
-  setCellColor(cellState, false, true);
+  gfx.setFgColor(cellState == CellState::focus ? gfx.theme.textValue : gfx.theme.textDefault);
   gfx.print(col * 4, getGroupY(group) + 1 + rowInGroup, fxGroup.fxList[fxIdx].name);
 
   if (col == cursorCol && row == cursorRow) drawFXHelp(gfx, *state.project, fxGroup.fxList[fxIdx].fx, instrumentIdx);
 }
 
 bool ScreenSelectFX::onEvent(const Event& e) {
+  if (e.type != EventType::input) return false;
+
   int group = rowGroups[cursorRow];
 
   if (e.keys == 0) {
